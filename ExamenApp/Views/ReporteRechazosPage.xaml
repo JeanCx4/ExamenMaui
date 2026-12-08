@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ExamenApp.Models"
              x:Class="ExamenApp.Views.ReporteRechazosPage"
-             Title="📊 Reporte de Rechazos"
+             Title="Reporte de Rechazos"
              BackgroundColor="#F4F6F9">
 
     <ScrollView>
@@ -14,7 +14,7 @@
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
                 <VerticalStackLayout Spacing="12">
-                    <Label Text="📈 Control de Calidad en Postcosecha"
+                    <Label Text="Control de Calidad en Postcosecha"
                            FontSize="18"
                            FontAttributes="Bold"
                            TextColor="#2C3E50" />
@@ -68,7 +68,7 @@
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="🔍 Desglose por Causa de Rechazo" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+                    <Label Text="Desglose por Causa de Rechazo" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
 
                     <CollectionView x:Name="CollectionViewPorCausa"
                                     SelectionMode="None"
@@ -93,7 +93,7 @@
                 <!-- Por Cosechador -->
                 <Border BackgroundColor="White" Stroke="#E0E4E8" StrokeShape="RoundRectangle 12" Padding="14">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="👨‍🌾 Por Cosechador" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
+                        <Label Text="Por Cosechador" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
                         <CollectionView x:Name="CollectionViewPorCosechador" SelectionMode="None" EmptyView="Sin datos">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="models:DesgloseItem">
@@ -110,7 +110,7 @@
                 <!-- Por Bloque -->
                 <Border Grid.Column="1" BackgroundColor="White" Stroke="#E0E4E8" StrokeShape="RoundRectangle 12" Padding="14">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="🌱 Por Bloque" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
+                        <Label Text="Por Bloque" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
                         <CollectionView x:Name="CollectionViewPorBloque" SelectionMode="None" EmptyView="Sin datos">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="models:DesgloseItem">
@@ -132,7 +132,7 @@
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="📋 Listado de Bonches Rechazados" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+                    <Label Text="Listado de Bonches Rechazados" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
 
                     <CollectionView x:Name="CollectionViewBonchesRechazados"
                                     SelectionMode="None"
@@ -157,7 +157,7 @@
                                         <Label Text="{Binding ResumenReporte}" FontSize="11" TextColor="#5D6D7E" />
 
                                         <HorizontalStackLayout Spacing="4">
-                                            <Label Text="⚠️ Causa:" FontAttributes="Bold" TextColor="#C0392B" FontSize="12" />
+                                            <Label Text="Causa:" FontAttributes="Bold" TextColor="#C0392B" FontSize="12" />
                                             <Label Text="{Binding CausaRechazo}" TextColor="#922B21" FontSize="12" FontAttributes="Bold" />
                                         </HorizontalStackLayout>
                                     </VerticalStackLayout>

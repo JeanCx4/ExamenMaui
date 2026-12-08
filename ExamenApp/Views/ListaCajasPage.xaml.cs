@@ -162,8 +162,8 @@ namespace ExamenApp.Views
             {
                 var res = await ExamenApp.Services.ValidadorReglasNegocio.EjecutarTodasLasPruebasAsync();
                 string titulo = res.TodasAprobadas
-                    ? "🎉 Todas las Reglas Aprobadas (6/6)"
-                    : $"⚠️ Pruebas ({res.PruebasExitosas}/{res.TotalPruebas})";
+                    ? "Todas las Reglas Aprobadas (6/6)"
+                    : $"Pruebas ({res.PruebasExitosas}/{res.TotalPruebas})";
 
                 await DisplayAlert(titulo, res.Detalle, "Entendido");
             }

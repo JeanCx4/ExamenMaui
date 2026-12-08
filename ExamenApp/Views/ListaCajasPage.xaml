@@ -2,14 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ExamenApp.Models"
              x:Class="ExamenApp.Views.ListaCajasPage"
-             Title="📦 Cajas de Exportación"
+             Title="Cajas de Exportación"
              BackgroundColor="#F4F6F9">
 
     <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="16" RowSpacing="12">
 
         <!-- Barra Superior de Acciones Rápidas -->
         <Grid Grid.Row="0" ColumnDefinitions="*, Auto, Auto, Auto" ColumnSpacing="6">
-            <Button Text="➕ Nueva"
+            <Button Text="Nueva Caja"
                     Clicked="OnNuevaCajaClicked"
                     BackgroundColor="#27AE60"
                     TextColor="White"
@@ -18,7 +18,7 @@
                     HeightRequest="44" />
 
             <Button Grid.Column="1"
-                    Text="📊 Rechazos"
+                    Text="Rechazos"
                     Clicked="OnReporteRechazosClicked"
                     BackgroundColor="#8E44AD"
                     TextColor="White"
@@ -27,7 +27,7 @@
                     HeightRequest="44" />
 
             <Button Grid.Column="2"
-                    Text="🌹 Variedades"
+                    Text="Variedades"
                     Clicked="OnVariedadesClicked"
                     BackgroundColor="#2980B9"
                     TextColor="White"
@@ -36,7 +36,7 @@
                     HeightRequest="44" />
 
             <Button Grid.Column="3"
-                    Text="🧪 Reglas"
+                    Text="Reglas"
                     Clicked="OnTestReglasClicked"
                     BackgroundColor="#D35400"
                     TextColor="White"
@@ -57,8 +57,8 @@
         <HorizontalStackLayout Grid.Row="2" Spacing="8">
             <Label Text="Filtrar:" VerticalOptions="Center" FontAttributes="Bold" TextColor="#2C3E50" />
             <Button x:Name="BtnFiltroTodas" Text="Todas" Clicked="OnFiltroTodasClicked" CornerRadius="16" HeightRequest="34" Padding="12,0" BackgroundColor="#2C3E50" TextColor="White" />
-            <Button x:Name="BtnFiltroArmando" Text="📦 Armando" Clicked="OnFiltroArmandoClicked" CornerRadius="16" HeightRequest="34" Padding="12,0" BackgroundColor="#E2E8F0" TextColor="#2C3E50" />
-            <Button x:Name="BtnFiltroCerradas" Text="🔒 Cerradas" Clicked="OnFiltroCerradasClicked" CornerRadius="16" HeightRequest="34" Padding="12,0" BackgroundColor="#E2E8F0" TextColor="#2C3E50" />
+            <Button x:Name="BtnFiltroArmando" Text="Armando" Clicked="OnFiltroArmandoClicked" CornerRadius="16" HeightRequest="34" Padding="12,0" BackgroundColor="#E2E8F0" TextColor="#2C3E50" />
+            <Button x:Name="BtnFiltroCerradas" Text="Cerradas" Clicked="OnFiltroCerradasClicked" CornerRadius="16" HeightRequest="34" Padding="12,0" BackgroundColor="#E2E8F0" TextColor="#2C3E50" />
         </HorizontalStackLayout>
 
         <!-- Lista de Cajas -->
@@ -118,7 +118,7 @@
 
                                 <!-- Cliente -->
                                 <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" Spacing="6">
-                                    <Label Text="🏢 Cliente:" FontSize="13" TextColor="#7F8C8D" FontAttributes="Bold" />
+                                    <Label Text="Cliente:" FontSize="13" TextColor="#7F8C8D" FontAttributes="Bold" />
                                     <Label Text="{Binding Cliente}" FontSize="14" TextColor="#34495E" FontAttributes="Bold" />
                                 </HorizontalStackLayout>
 
@@ -130,7 +130,7 @@
 
                                 <!-- Botones de Acción -->
                                 <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="*, Auto" ColumnSpacing="8" Margin="0,8,0,0">
-                                    <Button Text="🔍 Ver Detalle y Bonches"
+                                    <Button Text="Ver Detalle y Bonches"
                                             Clicked="OnVerDetalleClicked"
                                             CommandParameter="{Binding .}"
                                             BackgroundColor="#2C3E50"
@@ -140,7 +140,7 @@
                                             HeightRequest="40" />
 
                                     <Button Grid.Column="1"
-                                            Text="🗑️"
+                                            Text="Eliminar"
                                             Clicked="OnEliminarCajaClicked"
                                             CommandParameter="{Binding .}"
                                             IsVisible="{Binding PuedeEditar}"
@@ -148,7 +148,7 @@
                                             TextColor="#E74C3C"
                                             FontAttributes="Bold"
                                             CornerRadius="8"
-                                            WidthRequest="44"
+                                            Padding="12,0"
                                             HeightRequest="40" />
                                 </Grid>
 

@@ -37,7 +37,7 @@ namespace ExamenApp.Views
 
                 // 1. Encabezado Maestro
                 LabelCodigoEtiqueta.Text = _caja.CodigoEtiqueta;
-                LabelCliente.Text = $"🏢 {_caja.Cliente}";
+                LabelCliente.Text = $"Cliente: {_caja.Cliente}";
                 LabelTipoCaja.Text = $"Tipo: {_caja.TipoCaja} (Máx {_caja.CapacidadMaxima} bonches válidos)";
                 LabelEstado.Text = _caja.EstadoBadge;
                 BorderBadgeEstado.BackgroundColor = Color.FromArgb(_caja.EstadoColorHex);
@@ -81,14 +81,14 @@ namespace ExamenApp.Views
                 {
                     BtnAgregarBonche.IsEnabled = false;
                     BtnAgregarBonche.BackgroundColor = Color.FromArgb("#BDC3C7");
-                    BtnCerrarOReabrir.Text = "🔓 Reabrir Caja";
+                    BtnCerrarOReabrir.Text = "Reabrir Caja";
                     BtnCerrarOReabrir.BackgroundColor = Color.FromArgb("#2980B9");
                 }
                 else
                 {
                     BtnAgregarBonche.IsEnabled = true;
                     BtnAgregarBonche.BackgroundColor = Color.FromArgb("#27AE60");
-                    BtnCerrarOReabrir.Text = "🔒 Cerrar Caja";
+                    BtnCerrarOReabrir.Text = "Cerrar Caja";
                     BtnCerrarOReabrir.BackgroundColor = Color.FromArgb("#E67E22");
                 }
 

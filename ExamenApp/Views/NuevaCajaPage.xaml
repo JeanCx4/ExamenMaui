@@ -1,7 +1,7 @@
 ﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExamenApp.Views.NuevaCajaPage"
-             Title="📦 Registrar Nueva Caja"
+             Title="Registrar Nueva Caja"
              BackgroundColor="#F4F6F9">
 
     <ScrollView>
@@ -56,7 +56,7 @@
                             StrokeShape="RoundRectangle 8"
                             Padding="12">
                         <VerticalStackLayout Spacing="4">
-                            <Label Text="ℹ️ Regla de Negocio 1:" FontAttributes="Bold" TextColor="#2980B9" FontSize="13" />
+                            <Label Text="Regla de Negocio 1:" FontAttributes="Bold" TextColor="#2980B9" FontSize="13" />
                             <Label x:Name="LabelReglaCapacidad"
                                    Text="Una caja QB admite máximo 4 bonches y una caja HB máximo 8. Los bonches rechazados no cuentan para este límite."
                                    TextColor="#2471A3"

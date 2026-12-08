@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ExamenApp.Models"
              x:Class="ExamenApp.Views.VariedadesPage"
-             Title="🌹 Catálogo de Variedades"
+             Title="Catálogo de Variedades"
              BackgroundColor="#F4F6F9">
 
     <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="12">
@@ -14,7 +14,7 @@
                 StrokeShape="RoundRectangle 12"
                 Padding="16">
             <VerticalStackLayout Spacing="10">
-                <Label Text="➕ Agregar Nueva Variedad" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+                <Label Text="Agregar Nueva Variedad" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
 
                 <Grid ColumnDefinitions="*, *" ColumnSpacing="8" RowDefinitions="Auto, Auto" RowSpacing="8">
                     <!-- Nombre -->

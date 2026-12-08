@@ -48,7 +48,7 @@ namespace ExamenApp.Models
         public string CodigoEtiquetaCaja { get; set; } = string.Empty;
 
         [Ignore]
-        public string EstadoBadge => Rechazado ? "❌ RECHAZADO" : "✅ VÁLIDO";
+        public string EstadoBadge => Rechazado ? "RECHAZADO" : "VÁLIDO";
 
         [Ignore]
         public string EstadoColorHex => Rechazado ? "#C0392B" : "#27AE60";
@@ -57,8 +57,8 @@ namespace ExamenApp.Models
         public string InfoTallos => $"{Tallos} tallos ({LongitudCm:0.#} cm)";
 
         [Ignore]
-        public string DetalleVisual => Rechazado 
-            ? $"⚠️ Motivo rechazo: {CausaRechazo}" 
+        public string DetalleVisual => Rechazado
+            ? $"Motivo rechazo: {CausaRechazo}"
             : $"Bloque: {Bloque} • Cosechador: {Cosechador}";
 
         [Ignore]

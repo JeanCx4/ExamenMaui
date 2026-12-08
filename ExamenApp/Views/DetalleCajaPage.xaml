@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ExamenApp.Models"
              x:Class="ExamenApp.Views.DetalleCajaPage"
-             Title="📦 Detalle de la Caja"
+             Title="Detalle de la Caja"
              BackgroundColor="#F4F6F9">
 
     <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="16" RowSpacing="12">
@@ -32,7 +32,7 @@
                         StrokeShape="RoundRectangle 12"
                         Padding="12,4"
                         VerticalOptions="Start">
-                    <Label x:Name="LabelEstado" Text="📦 Armando" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                    <Label x:Name="LabelEstado" Text="Armando" FontSize="13" FontAttributes="Bold" TextColor="White" />
                 </Border>
 
                 <!-- Tipo y Fechas -->
@@ -51,7 +51,7 @@
                         Padding="8"
                         Margin="0,4,0,0">
                     <HorizontalStackLayout Spacing="6">
-                        <Label Text="⚠️ Motivo reapertura:" FontAttributes="Bold" TextColor="#B7950B" FontSize="12" />
+                        <Label Text="Motivo reapertura:" FontAttributes="Bold" TextColor="#B7950B" FontSize="12" />
                         <Label x:Name="LabelMotivoReapertura" Text="..." TextColor="#7D6608" FontSize="12" LineBreakMode="WordWrap" />
                     </HorizontalStackLayout>
                 </Border>
@@ -66,7 +66,7 @@
                 StrokeShape="RoundRectangle 12"
                 Padding="16">
             <VerticalStackLayout Spacing="8">
-                <Label Text="📊 Resumen en Tiempo Real (Regla 4)"
+                <Label Text="Resumen en Tiempo Real (Regla 4)"
                        FontSize="13"
                        FontAttributes="Bold"
                        TextColor="#BDC3C7" />
@@ -119,7 +119,7 @@
         <Grid Grid.Row="2" ColumnDefinitions="*, *" ColumnSpacing="8">
 
             <Button x:Name="BtnAgregarBonche"
-                    Text="➕ Agregar Bonche"
+                    Text="Agregar Bonche"
                     Clicked="OnAgregarBoncheClicked"
                     BackgroundColor="#27AE60"
                     TextColor="White"
@@ -129,7 +129,7 @@
 
             <Button Grid.Column="1"
                     x:Name="BtnCerrarOReabrir"
-                    Text="🔒 Cerrar Caja"
+                    Text="Cerrar Caja"
                     Clicked="OnCerrarOReabrirClicked"
                     BackgroundColor="#E67E22"
                     TextColor="White"
@@ -199,7 +199,7 @@
 
                                 <!-- Botones de Editar y Eliminar Bonche -->
                                 <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="3" HorizontalOptions="End" Spacing="8" Margin="0,4,0,0">
-                                    <Button Text="✏️ Editar"
+                                    <Button Text="Editar"
                                             Clicked="OnEditarBoncheClicked"
                                             CommandParameter="{Binding .}"
                                             BackgroundColor="#EBF5FB"
@@ -207,18 +207,17 @@
                                             FontSize="12"
                                             HeightRequest="32"
                                             CornerRadius="6"
-                                            Padding="10,0" />
+                                            Padding="12,0" />
 
-                                    <Button Text="🗑️"
+                                    <Button Text="Eliminar"
                                             Clicked="OnEliminarBoncheClicked"
                                             CommandParameter="{Binding .}"
                                             BackgroundColor="#FDEDEC"
                                             TextColor="#E74C3C"
                                             FontSize="12"
                                             HeightRequest="32"
-                                            WidthRequest="36"
                                             CornerRadius="6"
-                                            Padding="0" />
+                                            Padding="12,0" />
                                 </HorizontalStackLayout>
 
                             </Grid>

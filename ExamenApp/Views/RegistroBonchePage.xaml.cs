@@ -21,7 +21,7 @@ namespace ExamenApp.Views
             _cajaId = cajaId;
             _boncheId = boncheId;
 
-            Title = _boncheId.HasValue ? "✏️ Editar Bonche" : "🌹 Nuevo Bonche";
+            Title = _boncheId.HasValue ? "Editar Bonche" : "Nuevo Bonche";
             BtnGuardar.Text = _boncheId.HasValue ? "Actualizar Bonche" : "Guardar Bonche";
         }
 
@@ -131,7 +131,7 @@ namespace ExamenApp.Views
                 if (longitud < variedad.LongitudMinCm || longitud > variedad.LongitudMaxCm)
                 {
                     LabelValidacionLongitud.IsVisible = true;
-                    LabelValidacionLongitud.Text = $"⚠️ Longitud fuera de rango para {variedad.Nombre}: debe estar entre {variedad.LongitudMinCm:0.#} y {variedad.LongitudMaxCm:0.#} cm.";
+                    LabelValidacionLongitud.Text = $"Longitud fuera de rango para {variedad.Nombre}: debe estar entre {variedad.LongitudMinCm:0.#} y {variedad.LongitudMaxCm:0.#} cm.";
                 }
                 else
                 {

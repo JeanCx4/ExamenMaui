@@ -72,11 +72,11 @@ namespace ExamenApp.Services
                 if (r1_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 1: QB máx 4, HB máx 8 y bonches rechazados no cuentan para el límite - APROBADO");
+                    sb.AppendLine("[OK] Regla 1: QB máx 4, HB máx 8 y bonches rechazados no cuentan para el límite - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 1: Control de capacidad y bonches rechazados - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 1: Control de capacidad y bonches rechazados - REPROBADO");
                 }
 
                 // ==========================================
@@ -108,11 +108,11 @@ namespace ExamenApp.Services
                 if (r2_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 2: Validación de longitud dentro del rango de variedad - APROBADO");
+                    sb.AppendLine("[OK] Regla 2: Validación de longitud dentro del rango de variedad - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 2: Validación de rango de variedad - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 2: Validación de rango de variedad - REPROBADO");
                 }
 
                 // ==========================================
@@ -142,11 +142,11 @@ namespace ExamenApp.Services
                 if (r3_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 3: Cálculo automático de tallos (25 tallos < 80cm, 20 tallos ≥ 80cm) - APROBADO");
+                    sb.AppendLine("[OK] Regla 3: Cálculo automático de tallos (25 tallos < 80cm, 20 tallos ≥ 80cm) - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 3: Cálculo automático de tallos - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 3: Cálculo automático de tallos - REPROBADO");
                 }
 
                 // ==========================================
@@ -181,11 +181,11 @@ namespace ExamenApp.Services
                 if (r4_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 4: Resumen en tiempo real de bonches, tallos y variedades distintas - APROBADO");
+                    sb.AppendLine("[OK] Regla 4: Resumen en tiempo real de bonches, tallos y variedades distintas - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 4: Resumen en tiempo real - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 4: Resumen en tiempo real - REPROBADO");
                 }
 
                 // ==========================================
@@ -227,11 +227,11 @@ namespace ExamenApp.Services
                 if (r5_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 5: Bloqueo de caja cerrada y reapertura obligatoria con motivo - APROBADO");
+                    sb.AppendLine("[OK] Regla 5: Bloqueo de caja cerrada y reapertura obligatoria con motivo - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 5: Bloqueo de caja cerrada y reapertura con motivo - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 5: Bloqueo de caja cerrada y reapertura con motivo - REPROBADO");
                 }
 
                 // ==========================================
@@ -262,11 +262,11 @@ namespace ExamenApp.Services
                 if (r6_ok)
                 {
                     exitosas++;
-                    sb.AppendLine("✅ Regla 6: No cerrar caja vacía ni con únicamente bonches rechazados - APROBADO");
+                    sb.AppendLine("[OK] Regla 6: No cerrar caja vacía ni con únicamente bonches rechazados - APROBADO");
                 }
                 else
                 {
-                    sb.AppendLine("❌ Regla 6: Validación de cierre de caja - REPROBADO");
+                    sb.AppendLine("[ERROR] Regla 6: Validación de cierre de caja - REPROBADO");
                 }
             }
             finally

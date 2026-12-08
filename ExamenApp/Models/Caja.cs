@@ -43,7 +43,7 @@ namespace ExamenApp.Models
         public bool PuedeEditar => !EsCerrada;
 
         [Ignore]
-        public string EstadoBadge => EsCerrada ? "🔒 Cerrada" : "📦 Armando";
+        public string EstadoBadge => EsCerrada ? "Cerrada" : "Armando";
 
         [Ignore]
         public string EstadoColorHex => EsCerrada ? "#C0392B" : "#27AE60";

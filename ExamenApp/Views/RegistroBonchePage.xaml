@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ExamenApp.Models"
              x:Class="ExamenApp.Views.RegistroBonchePage"
-             Title="🌹 Registro de Bonche"
+             Title="Registro de Bonche"
              BackgroundColor="#F4F6F9">
 
     <ScrollView>
