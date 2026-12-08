@@ -1,0 +1,155 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ExamenApp.Models"
+             x:Class="ExamenApp.Views.RegistroBonchePage"
+             Title="🌹 Registro de Bonche"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Encabezado de la Caja de Destino -->
+            <Border BackgroundColor="#EBF5FB"
+                    Stroke="#AED6F1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="14">
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="LabelCajaDestino" Text="Caja: EXP-QB-101 (Miami Floral Import)" FontAttributes="Bold" TextColor="#1B4F72" FontSize="14" />
+                    <Label x:Name="LabelCupoCaja" Text="Cupo disponible: 2 de 4 bonches válidos (QB)" TextColor="#2980B9" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Formulario del Bonche -->
+            <Border BackgroundColor="White"
+                    Stroke="#E0E4E8"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <!-- Selección de Variedad (Catálogo) -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Variedad de Rosa *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Picker x:Name="PickerVariedad"
+                                Title="Seleccione una variedad..."
+                                ItemDisplayBinding="{Binding DescripcionCompleta}"
+                                SelectedIndexChanged="OnVariedadChanged" />
+                        <Label x:Name="LabelRangoVariedad" Text="Seleccione una variedad para ver el rango de longitud admitido (Regla 2)." FontSize="11" TextColor="#7F8C8D" />
+                    </VerticalStackLayout>
+
+                    <!-- Bloque de Cosecha -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Bloque de Corte *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry x:Name="EntryBloque"
+                               Placeholder="Ej: Bloque B-04 / Invernadero 3"
+                               ClearButtonVisibility="WhileEditing" />
+                    </VerticalStackLayout>
+
+                    <!-- Cosechador / Cortador -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Persona que Cosechó *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry x:Name="EntryCosechador"
+                               Placeholder="Ej: María Guallichico"
+                               ClearButtonVisibility="WhileEditing" />
+                    </VerticalStackLayout>
+
+                    <!-- Longitud en Centímetros (Regla 2 y Regla 3) -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Longitud del Bonche (cm) *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry x:Name="EntryLongitud"
+                               Placeholder="Ej: 70"
+                               Keyboard="Numeric"
+                               TextChanged="OnLongitudTextChanged"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Label x:Name="LabelValidacionLongitud" Text="" FontSize="11" TextColor="#E74C3C" IsVisible="False" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+
+                    <!-- Conteo de Tallos Automático (Regla de Negocio 3) -->
+                    <Border BackgroundColor="#FEF9E7"
+                            Stroke="#F9E79F"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="12">
+                        <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Tallos por Bonche (Regla 3)" FontAttributes="Bold" TextColor="#7D6608" FontSize="12" />
+                                <Label x:Name="LabelExplicacionTallos" Text="Cada bonche tiene 25 tallos, salvo los de 80 cm o más, que tienen 20." TextColor="#B7950B" FontSize="11" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" BackgroundColor="#F1C40F" StrokeThickness="0" StrokeShape="RoundRectangle 6" Padding="12,6">
+                                <Label x:Name="LabelTallosCalculados" Text="25 tallos" FontAttributes="Bold" TextColor="#2C3E50" FontSize="14" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Control de Calidad / Rechazo -->
+                    <Border BackgroundColor="#FDEDEC"
+                            Stroke="#FADBD8"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14"
+                            Margin="0,6,0,0">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="¿Bonche Rechazado en Postcosecha?" FontAttributes="Bold" TextColor="#C0392B" FontSize="14" />
+                                    <Label Text="Los bonches rechazados no cuentan para el límite de la caja (Regla 1)" TextColor="#922B21" FontSize="11" />
+                                </VerticalStackLayout>
+                                <Switch x:Name="SwitchRechazado" Grid.Column="1" Toggled="OnRechazadoToggled" OnColor="#E74C3C" />
+                            </Grid>
+
+                            <!-- Sección Causa de Rechazo (Visible solo si Rechazado == true) -->
+                            <VerticalStackLayout x:Name="LayoutCausaRechazo" IsVisible="False" Spacing="8">
+                                <BoxView HeightRequest="1" Color="#FADBD8" />
+                                <Label Text="Causa del Rechazo *" FontAttributes="Bold" TextColor="#922B21" FontSize="13" />
+
+                                <Picker x:Name="PickerCausasComunes"
+                                        Title="Seleccione una causa común..."
+                                        SelectedIndexChanged="OnCausaComunChanged">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Presencia de Botrytis en pétalos</x:String>
+                                            <x:String>Tallo torcido o con deformidad</x:String>
+                                            <x:String>Grosor de tallo insuficiente</x:String>
+                                            <x:String>Daño mecánico / Botón roto</x:String>
+                                            <x:String>Apertura excesiva del botón floral</x:String>
+                                            <x:String>Presencia de ácaros / plaga</x:String>
+                                            <x:String>Follaje manchado o clorótico</x:String>
+                                            <x:String>Otra causa (Especifique abajo)</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+
+                                <Entry x:Name="EntryCausaRechazo"
+                                       Placeholder="Describa la causa de rechazo..."
+                                       ClearButtonVisibility="WhileEditing" />
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones Guardar y Cancelar -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="Cancelar"
+                        Clicked="OnCancelarClicked"
+                        BackgroundColor="#BDC3C7"
+                        TextColor="#2C3E50"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48" />
+
+                <Button Grid.Column="1"
+                        x:Name="BtnGuardar"
+                        Text="Guardar Bonche"
+                        Clicked="OnGuardarClicked"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

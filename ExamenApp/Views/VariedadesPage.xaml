@@ -1,0 +1,79 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ExamenApp.Models"
+             x:Class="ExamenApp.Views.VariedadesPage"
+             Title="🌹 Catálogo de Variedades"
+             BackgroundColor="#F4F6F9">
+
+    <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="12">
+
+        <!-- Formulario Rápido para Agregar Variedad -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                Stroke="#E0E4E8"
+                StrokeShape="RoundRectangle 12"
+                Padding="16">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="➕ Agregar Nueva Variedad" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="8" RowDefinitions="Auto, Auto" RowSpacing="8">
+                    <!-- Nombre -->
+                    <Entry x:Name="EntryNombre" Placeholder="Nombre (ej: Nina)" />
+                    <!-- Color -->
+                    <Entry Grid.Column="1" x:Name="EntryColor" Placeholder="Color (ej: Naranja)" />
+                    <!-- Min cm -->
+                    <Entry Grid.Row="1" x:Name="EntryMinCm" Placeholder="Longitud Mín (cm)" Keyboard="Numeric" />
+                    <!-- Max cm -->
+                    <Entry Grid.Row="1" Grid.Column="1" x:Name="EntryMaxCm" Placeholder="Longitud Máx (cm)" Keyboard="Numeric" />
+                </Grid>
+
+                <Button Text="Guardar Variedad en SQLite"
+                        Clicked="OnGuardarVariedadClicked"
+                        BackgroundColor="#2980B9"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="40" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lista de Variedades Registradas -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Variedades de Rosas Disponibles" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+
+            <CollectionView x:Name="CollectionViewVariedades"
+                            SelectionMode="None"
+                            EmptyView="No hay variedades registradas en el catálogo.">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Variedad">
+                        <Border Stroke="#E0E4E8"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="White"
+                                Padding="12">
+                            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                                <VerticalStackLayout Spacing="2">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Nombre}" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+                                        <Label Text="{Binding Color, StringFormat='({0})'}" FontSize="13" TextColor="#7F8C8D" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding RangoLongitudTexto, StringFormat='Rango estándar permitido: {0}'}" FontSize="12" TextColor="#2980B9" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="1" BackgroundColor="#EBF5FB" StrokeThickness="0" StrokeShape="RoundRectangle 6" Padding="8,4">
+                                    <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="11" FontAttributes="Bold" TextColor="#2980B9" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

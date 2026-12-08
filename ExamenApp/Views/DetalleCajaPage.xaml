@@ -1,0 +1,234 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ExamenApp.Models"
+             x:Class="ExamenApp.Views.DetalleCajaPage"
+             Title="📦 Detalle de la Caja"
+             BackgroundColor="#F4F6F9">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="16" RowSpacing="12">
+
+        <!-- Encabezado de la Caja (Maestro) -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                Stroke="#E0E4E8"
+                StrokeShape="RoundRectangle 12"
+                Padding="16">
+            <Border.Shadow>
+                <Shadow Brush="#10000000" Offset="0,2" Radius="4" Opacity="0.8"/>
+            </Border.Shadow>
+
+            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto" RowSpacing="6">
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                    <Label x:Name="LabelCodigoEtiqueta" Text="EXP-QB-101" FontSize="20" FontAttributes="Bold" TextColor="#2C3E50" />
+                    <Label x:Name="LabelCliente" Text="Miami Floral Import (USA)" FontSize="14" TextColor="#34495E" />
+                </VerticalStackLayout>
+
+                <!-- Badge Estado -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        x:Name="BorderBadgeEstado"
+                        BackgroundColor="#27AE60"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12,4"
+                        VerticalOptions="Start">
+                    <Label x:Name="LabelEstado" Text="📦 Armando" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                </Border>
+
+                <!-- Tipo y Fechas -->
+                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" Spacing="12">
+                    <Label x:Name="LabelTipoCaja" Text="Tipo: QB (Máx 4 bonches)" FontSize="12" FontAttributes="Bold" TextColor="#2980B9" />
+                    <Label x:Name="LabelFechas" Text="Creada: 08/12/2026" FontSize="12" TextColor="#7F8C8D" />
+                </HorizontalStackLayout>
+
+                <!-- Motivo de Reapertura si existe -->
+                <Border Grid.Row="2" Grid.ColumnSpan="2"
+                        x:Name="BorderMotivoReapertura"
+                        IsVisible="False"
+                        BackgroundColor="#FEF9E7"
+                        Stroke="#F9E79F"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="8"
+                        Margin="0,4,0,0">
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="⚠️ Motivo reapertura:" FontAttributes="Bold" TextColor="#B7950B" FontSize="12" />
+                        <Label x:Name="LabelMotivoReapertura" Text="..." TextColor="#7D6608" FontSize="12" LineBreakMode="WordWrap" />
+                    </HorizontalStackLayout>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- Panel de Resumen en Tiempo Real (Regla de Negocio 4) -->
+        <Border Grid.Row="1"
+                BackgroundColor="#2C3E50"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                Padding="16">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="📊 Resumen en Tiempo Real (Regla 4)"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#BDC3C7" />
+
+                <!-- Estadísticas Métricas -->
+                <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8">
+
+                    <!-- Métrica 1: Número de Bonches -->
+                    <Border BackgroundColor="#34495E" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Bonches Válidos" FontSize="11" TextColor="#BDC3C7" HorizontalTextAlignment="Center" />
+                            <Label x:Name="LabelResumenBonches" Text="0 / 4" FontSize="16" FontAttributes="Bold" TextColor="#2ECC71" HorizontalTextAlignment="Center" />
+                            <Label x:Name="LabelBonchesRechazados" Text="0 rech." FontSize="10" TextColor="#E74C3C" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Métrica 2: Total de Tallos -->
+                    <Border Grid.Column="1" BackgroundColor="#34495E" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Total Tallos" FontSize="11" TextColor="#BDC3C7" HorizontalTextAlignment="Center" />
+                            <Label x:Name="LabelResumenTallos" Text="0" FontSize="16" FontAttributes="Bold" TextColor="#F1C40F" HorizontalTextAlignment="Center" />
+                            <Label Text="tallos válidos" FontSize="10" TextColor="#BDC3C7" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Métrica 3: Variedades Distintas -->
+                    <Border Grid.Column="2" BackgroundColor="#34495E" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Variedades" FontSize="11" TextColor="#BDC3C7" HorizontalTextAlignment="Center" />
+                            <Label x:Name="LabelResumenVariedadesCount" Text="0" FontSize="16" FontAttributes="Bold" TextColor="#3498DB" HorizontalTextAlignment="Center" />
+                            <Label Text="distintas" FontSize="10" TextColor="#BDC3C7" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- Lista de Nombres de Variedades Distintas -->
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="Variedades contenidas:" FontSize="11" TextColor="#BDC3C7" FontAttributes="Bold" />
+                    <Label x:Name="LabelResumenVariedadesNombres" Text="Ninguna" FontSize="11" TextColor="White" />
+                </HorizontalStackLayout>
+
+                <!-- Barra de Progreso de Capacidad -->
+                <ProgressBar x:Name="ProgressBarCapacidad" Progress="0" ProgressColor="#2ECC71" BackgroundColor="#1A252F" HeightRequest="6" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Barra de Botones de Gestión (Reglas 1, 5 y 6) -->
+        <Grid Grid.Row="2" ColumnDefinitions="*, *" ColumnSpacing="8">
+
+            <Button x:Name="BtnAgregarBonche"
+                    Text="➕ Agregar Bonche"
+                    Clicked="OnAgregarBoncheClicked"
+                    BackgroundColor="#27AE60"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="42" />
+
+            <Button Grid.Column="1"
+                    x:Name="BtnCerrarOReabrir"
+                    Text="🔒 Cerrar Caja"
+                    Clicked="OnCerrarOReabrirClicked"
+                    BackgroundColor="#E67E22"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="42" />
+
+        </Grid>
+
+        <!-- Lista de Bonches (Detalle) -->
+        <VerticalStackLayout Grid.Row="3" Spacing="6">
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="Bonches en la Caja" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                <Label x:Name="LabelTotalBonchesHeader" Grid.Column="1" Text="(0 registrados)" FontSize="12" TextColor="#7F8C8D" VerticalOptions="Center" />
+            </Grid>
+
+            <CollectionView x:Name="CollectionViewBonches"
+                            SelectionMode="None"
+                            EmptyView="No hay bonches registrados en esta caja. Presione 'Agregar Bonche'.">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Bonche">
+                        <Border Stroke="#E0E4E8"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="White"
+                                Padding="12">
+
+                            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto, Auto" RowSpacing="4">
+
+                                <!-- Variedad y Color -->
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                                    <Label Text="{Binding VariedadNombre}" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+                                    <Label Text="{Binding VariedadColor, StringFormat='({0})'}" FontSize="13" TextColor="#7F8C8D" />
+                                </HorizontalStackLayout>
+
+                                <!-- Badge Válido / Rechazado -->
+                                <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
+                                        BackgroundColor="{Binding EstadoColorHex}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="8,2"
+                                        HorizontalOptions="End">
+                                    <Label Text="{Binding EstadoBadge}" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                                </Border>
+
+                                <!-- Datos Técnicos: Bloque, Cosechador, Longitud, Tallos -->
+                                <VerticalStackLayout Grid.Row="1" Grid.ColumnSpan="3" Spacing="2">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding InfoTallos}" FontSize="12" FontAttributes="Bold" TextColor="#2980B9" />
+                                        <Label Text="•" TextColor="#BDC3C7" />
+                                        <Label Text="{Binding Bloque}" FontSize="12" TextColor="#34495E" />
+                                        <Label Text="•" TextColor="#BDC3C7" />
+                                        <Label Text="{Binding Cosechador, StringFormat='Cortó: {0}'}" FontSize="12" TextColor="#34495E" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Detalle de causa si fue rechazado -->
+                                    <Label Text="{Binding DetalleVisual}"
+                                           FontSize="11"
+                                           TextColor="{Binding EstadoColorHex}"
+                                           FontAttributes="Bold" />
+                                </VerticalStackLayout>
+
+                                <!-- Botones de Editar y Eliminar Bonche -->
+                                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="3" HorizontalOptions="End" Spacing="8" Margin="0,4,0,0">
+                                    <Button Text="✏️ Editar"
+                                            Clicked="OnEditarBoncheClicked"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#EBF5FB"
+                                            TextColor="#2980B9"
+                                            FontSize="12"
+                                            HeightRequest="32"
+                                            CornerRadius="6"
+                                            Padding="10,0" />
+
+                                    <Button Text="🗑️"
+                                            Clicked="OnEliminarBoncheClicked"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#FDEDEC"
+                                            TextColor="#E74C3C"
+                                            FontSize="12"
+                                            HeightRequest="32"
+                                            WidthRequest="36"
+                                            CornerRadius="6"
+                                            Padding="0" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

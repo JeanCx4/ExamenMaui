@@ -1,0 +1,174 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ExamenApp.Models"
+             x:Class="ExamenApp.Views.ReporteRechazosPage"
+             Title="📊 Reporte de Rechazos"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Tarjeta de Métricas Globales -->
+            <Border BackgroundColor="White"
+                    Stroke="#E0E4E8"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="📈 Control de Calidad en Postcosecha"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50" />
+
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8">
+
+                        <!-- Evaluados -->
+                        <Border BackgroundColor="#EBF5FB" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Evaluados" FontSize="11" TextColor="#2980B9" HorizontalTextAlignment="Center" />
+                                <Label x:Name="LabelTotalEvaluados" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#1B4F72" HorizontalTextAlignment="Center" />
+                                <Label Text="bonches" FontSize="10" TextColor="#7F8C8D" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Válidos -->
+                        <Border Grid.Column="1" BackgroundColor="#EAFAF1" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Aprobados" FontSize="11" TextColor="#27AE60" HorizontalTextAlignment="Center" />
+                                <Label x:Name="LabelTotalValidos" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#1E8449" HorizontalTextAlignment="Center" />
+                                <Label Text="en cajas" FontSize="10" TextColor="#7F8C8D" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Rechazados -->
+                        <Border Grid.Column="2" BackgroundColor="#FDEDEC" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Rechazados" FontSize="11" TextColor="#E74C3C" HorizontalTextAlignment="Center" />
+                                <Label x:Name="LabelTotalRechazados" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#C0392B" HorizontalTextAlignment="Center" />
+                                <Label x:Name="LabelPorcentajeRechazo" Text="0%" FontSize="11" FontAttributes="Bold" TextColor="#E74C3C" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                    <!-- Barra de Porcentaje de Rechazo -->
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Tasa de Rechazo Global:" FontSize="12" TextColor="#7F8C8D" />
+                            <Label x:Name="LabelTasaTexto" Grid.Column="1" Text="0% del total" FontSize="12" FontAttributes="Bold" TextColor="#C0392B" />
+                        </Grid>
+                        <ProgressBar x:Name="ProgressBarTasaRechazo" Progress="0" ProgressColor="#E74C3C" BackgroundColor="#EAEDED" HeightRequest="8" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Desglose por Causa de Rechazo -->
+            <Border BackgroundColor="White"
+                    Stroke="#E0E4E8"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🔍 Desglose por Causa de Rechazo" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+
+                    <CollectionView x:Name="CollectionViewPorCausa"
+                                    SelectionMode="None"
+                                    EmptyView="No hay rechazos registrados.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:DesgloseCausa">
+                                <Grid ColumnDefinitions="*, Auto" Padding="0,6">
+                                    <Label Text="{Binding Causa}" FontSize="13" TextColor="#34495E" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" BackgroundColor="#FDEDEC" StrokeThickness="0" StrokeShape="RoundRectangle 6" Padding="8,2">
+                                        <Label Text="{Binding Cantidad, StringFormat='{0} bonches'}" FontSize="12" FontAttributes="Bold" TextColor="#C0392B" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Desglose por Cosechador y por Bloque -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+
+                <!-- Por Cosechador -->
+                <Border BackgroundColor="White" Stroke="#E0E4E8" StrokeShape="RoundRectangle 12" Padding="14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👨‍🌾 Por Cosechador" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
+                        <CollectionView x:Name="CollectionViewPorCosechador" SelectionMode="None" EmptyView="Sin datos">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:DesgloseItem">
+                                    <Grid ColumnDefinitions="*, Auto" Padding="0,4">
+                                        <Label Text="{Binding Clave}" FontSize="12" TextColor="#34495E" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontSize="12" FontAttributes="Bold" TextColor="#E74C3C" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Por Bloque -->
+                <Border Grid.Column="1" BackgroundColor="White" Stroke="#E0E4E8" StrokeShape="RoundRectangle 12" Padding="14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🌱 Por Bloque" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50" />
+                        <CollectionView x:Name="CollectionViewPorBloque" SelectionMode="None" EmptyView="Sin datos">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:DesgloseItem">
+                                    <Grid ColumnDefinitions="*, Auto" Padding="0,4">
+                                        <Label Text="{Binding Clave}" FontSize="12" TextColor="#34495E" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontSize="12" FontAttributes="Bold" TextColor="#E74C3C" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Lista Detallada de Bonches Rechazados -->
+            <Border BackgroundColor="White"
+                    Stroke="#E0E4E8"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📋 Listado de Bonches Rechazados" FontSize="15" FontAttributes="Bold" TextColor="#2C3E50" />
+
+                    <CollectionView x:Name="CollectionViewBonchesRechazados"
+                                    SelectionMode="None"
+                                    EmptyView="No se han registrado bonches rechazados en ninguna caja.">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Bonche">
+                                <Border Stroke="#FADBD8"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8"
+                                        BackgroundColor="#FDEDEC"
+                                        Padding="10">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <Label Text="{Binding VariedadNombre}" FontSize="14" FontAttributes="Bold" TextColor="#922B21" />
+                                            <Label Grid.Column="1" Text="{Binding LongitudCm, StringFormat='{0:0.#} cm'}" FontSize="12" FontAttributes="Bold" TextColor="#C0392B" />
+                                        </Grid>
+
+                                        <Label Text="{Binding ResumenReporte}" FontSize="11" TextColor="#5D6D7E" />
+
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Label Text="⚠️ Causa:" FontAttributes="Bold" TextColor="#C0392B" FontSize="12" />
+                                            <Label Text="{Binding CausaRechazo}" TextColor="#922B21" FontSize="12" FontAttributes="Bold" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

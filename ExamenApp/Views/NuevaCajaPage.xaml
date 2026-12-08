@@ -1,0 +1,93 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenApp.Views.NuevaCajaPage"
+             Title="📦 Registrar Nueva Caja"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Border BackgroundColor="White"
+                    Stroke="#E0E4E8"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Información de la Caja de Exportación"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50" />
+
+                    <!-- Código de Etiqueta -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Código de Etiqueta *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry x:Name="EntryCodigoEtiqueta"
+                               Placeholder="Ej: EXP-QB-105"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Label Text="Debe ser un identificador único por cada caja" FontSize="11" TextColor="#7F8C8D" />
+                    </VerticalStackLayout>
+
+                    <!-- Cliente -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Cliente / Destino de Exportación *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry x:Name="EntryCliente"
+                               Placeholder="Ej: Miami Floral Imports (USA)"
+                               ClearButtonVisibility="WhileEditing" />
+                    </VerticalStackLayout>
+
+                    <!-- Tipo de Caja -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Tipo de Caja *" FontAttributes="Bold" TextColor="#34495E" />
+                        <Picker x:Name="PickerTipoCaja"
+                                Title="Seleccione el tipo de caja"
+                                SelectedIndexChanged="OnTipoCajaChanged">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Quarter Box (QB) - Máximo 4 bonches válidos</x:String>
+                                    <x:String>Half Box (HB) - Máximo 8 bonches válidos</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <!-- Tarjeta Informativa de Reglas -->
+                    <Border BackgroundColor="#EBF5FB"
+                            Stroke="#AED6F1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="ℹ️ Regla de Negocio 1:" FontAttributes="Bold" TextColor="#2980B9" FontSize="13" />
+                            <Label x:Name="LabelReglaCapacidad"
+                                   Text="Una caja QB admite máximo 4 bonches y una caja HB máximo 8. Los bonches rechazados no cuentan para este límite."
+                                   TextColor="#2471A3"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones Guardar y Cancelar -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="Cancelar"
+                        Clicked="OnCancelarClicked"
+                        BackgroundColor="#BDC3C7"
+                        TextColor="#2C3E50"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48" />
+
+                <Button Grid.Column="1"
+                        Text="Guardar Caja"
+                        Clicked="OnGuardarCajaClicked"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
